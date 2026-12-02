@@ -1,1 +1,29 @@
-Your questions here.
+Questions:
+-------------------------------------------------------------------
+I understand why we need to build the same simulation over and over
+again to understand basic Java and OOP concepts, but wouldn't it 
+be more efficient and advanced for higher (in their degree) 
+students to complete the assignment details in full?
+
+Why do we need to implemented reflection just to replace the code 
+with shippable? Reflection helps with capabilities, but I feel like
+this logic could be used better for edge case testing.
+
+Couldn't we make Medicine.getSchedule() have a default instead of 
+an abstract to make it simpler? Or are we making it abstract for 
+a general purpose like the code being safer? Because not all 
+medicine has a default schedule, although our medicinal list is 
+small and could probably have one. 
+
+Why use enum for medicine schedules instead of loading possible
+schedule options from a database? I feel like this would make the 
+workflow easier, but would you gain or lose anything from this 
+implementation?
+
+Why do we have Jarvik implementing Shippable separately instead of 
+excluding Medicine and why does the transporter store Shippable
+items? It seems complicated to me. 
+
+Why do we have Jarvik as a non medicinal item and how does it 
+affect generalizing cargo to Shippable? 
+

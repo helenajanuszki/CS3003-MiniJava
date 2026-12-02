@@ -41,7 +41,7 @@ public class Hospital {
                 }
             } catch (NoSuchMethodException | SecurityException | IllegalAccessException | IllegalArgumentException
                     | InvocationTargetException e) {
-                // No need to do anything.
+                // No need to do anything
             }
         }
     }
