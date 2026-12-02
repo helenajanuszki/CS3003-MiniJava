@@ -8,13 +8,13 @@ public class Pharmacy {
     }
 
     public boolean send(Transporter t) {
-        Medicine advil = new Medicine("Advil");
+        Medicine advil = new Ibuprofen();
         if (t.load(advil)) {
             System.out.println(String.format("Sending %s on the %s transporter.", advil.getMedicineName(),
                     t.getTransporterName()));
         } else {
-            System.out.println(
-                    String.format("Cannot load %s on to the %s transporter.", advil.getMedicineName(), t.getTransporterName()));
+            System.out.println(String.format("Cannot load %s on to the %s transporter.", advil.getMedicineName(),
+                    t.getTransporterName()));
             return false;
         }
 
@@ -24,6 +24,16 @@ public class Pharmacy {
                     t.getTransporterName()));
         } else {
             System.out.println(String.format("Cannot load %s on to the %s transporter.", activase.getMedicineName(),
+                    t.getTransporterName()));
+            return false;
+        }
+
+        Medicine oxycontin = new Oxycodone();
+        if (t.load(oxycontin)) {
+            System.out.println(String.format("Sending %s on the %s transporter.", oxycontin.getMedicineName(),
+                    t.getTransporterName()));
+        } else {
+            System.out.println(String.format("Cannot load %s on to the %s transporter.", oxycontin.getMedicineName(),
                     t.getTransporterName()));
             return false;
         }
