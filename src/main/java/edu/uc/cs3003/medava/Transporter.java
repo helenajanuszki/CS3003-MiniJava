@@ -10,10 +10,10 @@ public class Transporter {
     private double mLowTemperature;
     private double mHighTemperature;
 
-    private List<Object> goods;
+    private List<Shippable> goods;
 
     {
-        goods = new ArrayList<Object>();
+        goods = new ArrayList<Shippable>();
     }
 
     public Transporter(String transporterName, double lowTemp, double highTemp) {
@@ -26,6 +26,18 @@ public class Transporter {
         return mTransporterName;
     }
 
+    public Shippable unload() {
+        return goods.remove(0);
+    }
+
+    public boolean load(Shippable itemToLoad) {
+        if (itemToLoad.isTemperatureRangeAcceptable(mLowTemperature, mHighTemperature)) {
+            return goods.add(itemToLoad);
+        }
+        return false;
+    }
+
+    /*
     public boolean load(Object itemToLoad) {
         try {
             Method isTemperatureRangeAcceptableMethod = itemToLoad.getClass().getMethod("isTemperatureRangeAcceptable",
@@ -41,10 +53,7 @@ public class Transporter {
             return false;
         }
     }
-
-    public Object unload() {
-        return goods.remove(0);
-    }
+    */
 
     public boolean isEmpty() {
         return goods.isEmpty();
