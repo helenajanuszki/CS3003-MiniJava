@@ -1,5 +1,28 @@
 package edu.uc.cs3003.medava;
 
-public class Medicine {
+public abstract class Medicine {
+    private String mMedicineName;
 
+    public Medicine(String medicineName) {
+        mMedicineName = medicineName;
+    }
+
+    public String getMedicineName() {
+        return mMedicineName;
+    }
+
+    public boolean isTemperatureRangeAcceptable(Double lowTemperature, Double highTemperature) {
+        return this.minimumTemperature() <= lowTemperature
+                && highTemperature <= this.maximumTemperature();
+    }
+
+    public double minimumTemperature() {
+        return 0.0;
+    }
+
+    public double maximumTemperature() {
+        return 100.0;
+    }
+
+    public abstract MedicineSchedule getSchedule();
 }
