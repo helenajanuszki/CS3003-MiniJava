@@ -10,4 +10,17 @@ public class Medicine {
     public String getMedicineName() {
         return mMedicineName;
     }
+
+    public boolean isTemperatureRangeAcceptable(Double lowTemperature, Double highTemperature) {
+        return this.minimumTemperature() <= lowTemperature
+                && highTemperature <= this.maximumTemperature();
+    }
+
+    public double minimumTemperature() {
+        return 0.0;
+    }
+
+    public double maximumTemperature() {
+        return 100.0;
+    }
 }
